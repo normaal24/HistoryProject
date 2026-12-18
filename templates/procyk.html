@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="uk">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Максим Проценко</title>
+    <link rel="icon" type="img/png" href="../static/img/logo.png">
+    <link rel="stylesheet" href="../static/css/style.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cuprum:ital,wght@0,400..700;1,400..700&display=swap');
+    </style>
+    <style>
+        .interview {
+            position: relative;
+            display: flex;
+            align-items: center;
+            gap: 30px;
+
+            margin: 20px 15px;
+            padding: 25px 30px;
+
+            /* Card appearance */
+            background: linear-gradient(
+                135deg,
+                rgba(31, 142, 77, 0.06),
+                rgba(31, 142, 77, 0.015)
+            );
+
+            border: 1.5px solid rgba(31, 142, 77, 0.35);
+            border-left: 5px solid #1f8e4d;
+            border-radius: 14px;
+
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        }
+
+        /* Quote text */
+        .quote {
+            position: relative;
+            flex: 1;
+
+            margin: 0;
+            padding: 10px 20px 10px 35px;
+
+            font-size: 19px;
+            line-height: 1.45;
+        }
+
+        .quote q {
+            display: block;
+
+            font-style: italic;
+            font-weight: 400;
+            font-size: 80%;
+
+            color: #222;
+
+            /* Don't let the text become ridiculously wide/tall */
+            max-width: 650px;
+        }
+
+        /* Remove browser's default quotation marks */
+        .quote q::before,
+        .quote q::after {
+            content: "";
+        }
+
+        /* Custom opening quotation mark */
+        .quote q::before {
+            content: "“";
+
+            position: absolute;
+            left: -2px;
+            top: -18px;
+
+            color: #1f8e4d;
+            font-family: Georgia, serif;
+            font-size: 65px;
+            font-weight: bold;
+            font-style: normal;
+            line-height: 1;
+        }
+
+        /* Custom closing quotation mark */
+        .quote q::after {
+            content: "”";
+
+            position: absolute;
+            right: -5px;
+            bottom: -35px;
+
+            color: #1f8e4d;
+            font-family: Georgia, serif;
+            font-size: 65px;
+            font-weight: bold;
+            font-style: normal;
+            line-height: 1;
+        }
+
+        .interviewed-person {
+            width: 135px;
+            height: 135px;
+
+            object-fit: cover;
+            flex-shrink: 0;
+
+            border-radius: 50%;
+
+            border: 4px solid white;
+            outline: 3px solid #1f8e4d;
+
+            box-shadow: 0 5px 12px rgba(0, 0, 0, 0.18);
+
+            /* Slightly nicer positioning */
+            margin-right: 5px;
+        }
+
+        /* Mobile */
+        @media (max-width: 600px) {
+            .interview {
+                flex-direction: column;
+                text-align: center;
+                gap: 20px;
+                padding: 25px 20px;
+            }
+
+            .quote {
+                padding: 15px 20px;
+                font-size: 17px;
+            }
+
+            .interviewed-person {
+                width: 110px;
+                height: 110px;
+            }
+
+            .quote q::before {
+                left: -5px;
+            }
+
+            .quote q::after {
+                right: -5px;
+            }
+        }
+
+        .photoset {
+            display: flex;
+            flex-direction: row;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            max-width: 80vw;
+
+            margin: 20px auto;
+            padding: 12px;
+            max-width: 750px;
+
+            background: rgba(31, 142, 77, 0.04);
+            border: 1px solid rgba(31, 142, 77, 0.25);
+            border-radius: 10px;
+        }
+        
+        .photoset img {
+            flex: 1 1 250px;
+            max-width: 100%;
+            width: auto;
+            max-height: 350px;
+            
+            object-fit: cover;
+            border-radius: 8px;
+            border: 2px solid #ffffff;
+            
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+        }
+
+        .game-container {
+            position: relative;
+            width: 100%;
+            max-width: 900px;
+            aspect-ratio: 1550 / 800;
+
+            margin: 20px auto;
+            padding: 12px;
+
+            background: rgba(31, 142, 77, 0.04);
+            border: 1px solid rgba(31, 142, 77, 0.25);
+            border-radius: 10px;
+            box-sizing: border-box;
+        }
+
+        .game-placeholder {
+            position: absolute;
+            inset: 12px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+
+            background: #141a16;
+            color: #ffffff;
+            border-radius: 6px;
+            z-index: 5;
+        }
+
+        .game-btn {
+            padding: 10px 22px;
+            font-size: 16px;
+            font-family: inherit;
+            font-weight: bold;
+            color: #ffffff;
+            background: #1f8e4d;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .game-btn:hover {
+            background: #18703d;
+        }
+
+        .fullscreen-btn {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            z-index: 10;
+            padding: 6px 12px;
+            font-size: 14px;
+            border: none;
+            border-radius: 6px;
+            background: rgba(0, 0, 0, 0.65);
+            color: #fff;
+            cursor: pointer;
+            display: none; /* Hidden until game loads */
+        }
+        </style>
+</head>
+
+<body>
+    <div class="menu">
+        <div class="menu_lnz">
+            <a href="../templates/index.html"><img src="../static/img/logo.png" class="lnz"></a>
+            <p class="lnzz">
+                <b>Ліцей "Наукова Зміна"</b>
+            </p>
+        </div>
+        <a href="" style="padding-top: 2.5px;"><img src="../static/img/menu-burger.png" class="icon"></a>
+    </div>
+    <div class="mcontainer">
+        <div class="ccontainer">
+            <div class="personal-data">
+                <img src="../static/img/MaksymProcenko.jpg" alt="" class="personal-image" style="width: 150px;">
+                <div class="person-info-holder" style="margin-left: -6px; padding-right: 0;"> <!--This custom properties was changed to make it look better-->
+                    <b><p>Максим Проценко</p></b>
+                    <p style="margin-left: -6px;">учень 46-Т групи. Капітан морських сил України, позивний Робінзон Пуз </p>
+                </div>
+            </div>
+            <br>
+            <div class="main-text">
+                <p class="pair">Максим Проценко — найвідоміший учень ліцею "Наукова зміна" та 46 технологічної групи. Він запам'ятався своїми обширними знаннями в лорі Вархамер 40.000, унікальним відчуттям стилю та краси в дизайні а також геніальними навичками та нестандартними рішеннями в сфері IT</p>
+                <br>
+                <hr>
+                <br>
+                <p class="pair">Максим почав свій шлях у ресторанному бізнесі під брендом <q><b><a href="https://procenko-official.github.io/Bellapizza/">BELLAPIZZA</a></b></q>, нині всесвітньовідомий ресторан італійської кухні, з вишуканим дизайном та дивовижною архітектурою. Кур'єри, що працюють в цьому закладі, відомі своїм знанням міста, що дозволяє їм швидко та якісно доставляти ще гарячі страви куди завгодно.</p>
+                <div class="photoset" style="max-width: 200px; max-height: 200px;">
+                    <img src="../static/img/procenko/can.png" alt="" style="max-width: 200px; max-height: 200px;">
+                </div>
+                <p class="pair">До якості своєї продукції Максим відносився відповідально. Він дуже переживав, що клієнти можуть нашкодити своєму здоров'ю вживши неякісний та дешевий продукт. Через брак коштів, йому довелось самому перевіряти усю продукцію, яку збирався замовляти. Ця акція привела багато клієнтів, які були вражені відданістю Максима до його роботи</p>
+                <br>
+                <hr>
+                <br>
+                <p class="pair">Після приголомшливого успіху піцерії, Максим Проценко вирішив розширити свою сферу впливу, та разом зі своїм другом Ігорем Синяком вони відкрили найвідоміше українське кафе</p>
+                <div class="photoset">
+                    <img src="../static/img/CoffeRiver.webp" alt="">
+                </div>
+                <p class="pair">В найближчий рік, кафе потрапило в списки Forbes та Michelin у топ 100 місць які треба відвідати при подорожі по Україні.</p>
+                <br>
+                <hr>
+                <br>
+                <p class="pair">У межах свого інтересу до геймдеву та лору Warhammer 40,000 Максим створив браузерну гру ULTRAMARINES. Проєкт поєднує динамічний геймплей, цілісний візуальний стиль і грамотно організовану технічну структуру — настільки охайну, що, подейкують, її особисто схвалював Джон Кармак. Натискайте «Запустити гру», щоб випробувати механіки наживо, а для максимальної зручності скористайтеся кнопкою повного екрана.</p>
+                <br>
+                <hr>
+                <br>
+                <div class="game-container" id="game-wrap">
+                    <div class="game-placeholder" id="game-placeholder">
+                        <p style="margin: 0; font-size: 18px;">ULTRAMARINES</p>
+                        <button type="button" class="game-btn" onclick="loadGame()">
+                            Запустити гру
+                        </button>
+                    </div>
+
+                    <iframe
+                        id="ultramarines-frame"
+                        data-src="../static/games/ultramarines/index.html"
+                        title="ULTRAMARINES"
+                        style="width: 100%; height: 100%; border: 0; display: none; border-radius: 6px;"
+                        allow="autoplay; fullscreen"
+                    ></iframe>
+
+                    <button
+                        type="button"
+                        id="fullscreen-btn"
+                        class="fullscreen-btn"
+                        onclick="toggleGameFullscreen()"
+                    >
+                        Fullscreen
+                    </button>
+                </div>
+                <br>
+                <hr>
+                <br>
+                <p class="pair">На жаль, Максиму доводилось розробляти гру паралельно з навчанням. Ніхто не вірив в те, що власник ресторанних бізнесів зможе створити проєкт, який стане хітом та зробить йому неймовірну репутацію</p>
+                <div class="photoset">
+                    <img src="../static/img/procenko/photo_1_2026-12-18_18-33-13.jpg" alt="">
+                    <img src="../static/img/procenko/photo_2_2026-12-18_18-33-13.jpg" alt="">
+                    <img src="../static/img/procenko/photo_3_2026-12-18_18-33-13.jpg" alt="">
+                    <img src="../static/img/procenko/photo_4_2026-12-18_18-33-13.jpg" alt="">
+                    <img src="../static/img/procenko/photo_5_2026-12-18_18-33-13.jpg" alt="">
+                    <img src="../static/img/procenko/photo_6_2026-12-18_18-33-13.jpg" alt="">
+                </div>
+                <br>
+                <hr>
+                <br>
+            </div>
+        </div>
+    </div>
+    <br>
+    <div class="lifee" style="margin-left: 5%;">
+        
+    </div>
+    <br>
+    <div class="footer">
+        <p>Ліцей “Наукова зміна” 2025, Київ</p>
+    </div>
+    <script>
+        function loadGame() {
+            const frame = document.getElementById("ultramarines-frame");
+            const placeholder = document.getElementById("game-placeholder");
+            const fsBtn = document.getElementById("fullscreen-btn");
+
+            frame.src = frame.dataset.src;
+            frame.style.display = "block";
+            placeholder.style.display = "none";
+            fsBtn.style.display = "block";
+        }
+
+        function toggleGameFullscreen() {
+            const wrap = document.getElementById("game-wrap");
+            if (!document.fullscreenElement) {
+                wrap.requestFullscreen?.().catch(() => {});
+            } else {
+                document.exitFullscreen?.().catch(() => {});
+            }
+        }
+    </script>
+</body>
+</html>
